@@ -1,0 +1,35 @@
+{% macro trims_table(trims, max_hp, gens=None) %}
+<div class="table-wrap">
+  <table class="stats">
+    <thead>
+      <tr>
+        <th>Trim</th>
+        {% if gens %}<th>Generation</th>{% endif %}
+        <th class="num">Year</th>
+        <th>Engine</th>
+        <th class="num">Horsepower</th>
+        <th class="num">Torque (lb-ft)</th>
+        <th class="num">0-60 mph</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for t in trims %}
+      <tr>
+        <td><a href="{{ url_for('trim_detail', trim_id=t.id) }}">{{ t.name }}</a></td>
+        {% if gens %}<td><a href="{{ url_for('generation_detail', generation_id=t.generation_id) }}">{{ gens[t.generation_id].code }}</a></td>{% endif %}
+        <td class="num">{{ t.model_year }}</td>
+        <td>{{ t.engine }}</td>
+        <td class="num">
+          <span class="hp">
+            <b>{{ t.horsepower }}</b>
+            <span class="hp-track"><span class="hp-bar" style="width: {{ (t.horsepower / max_hp * 100)|round(1) }}%"></span></span>
+          </span>
+        </td>
+        <td class="num">{{ t.torque_lb_ft }}</td>
+        <td class="num">{{ '%.2f'|format(t.zero_to_sixty) if t.zero_to_sixty else 'n/a' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endmacro %}
