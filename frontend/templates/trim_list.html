@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "_macros.html" import trims_table %}
+{% block title %}All trims{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>All trims and editions</h1>
+  <a class="btn primary" href="{{ url_for('trim_new', generation_id=selected) }}">Add trim</a>
+</div>
+
+<form class="filter" method="get">
+  <label>Generation
+    <select name="generation_id" onchange="this.form.submit()">
+      <option value="">All generations</option>
+      {% for gen in generations %}
+        <option value="{{ gen.id }}" {{ 'selected' if gen.id == selected }}>{{ gen.code }} {{ gen.nickname }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <noscript><button class="btn" type="submit">Filter</button></noscript>
+</form>
+
+{% if trims %}
+  <p class="summary">
+    {{ stats.count }} trim{{ '' if stats.count == 1 else 's' }}.
+    Peak output {{ stats.max_hp }} hp{% if stats.quickest %}, quickest 0-60 in {{ '%.2f'|format(stats.quickest) }} s{% endif %}.
+  </p>
+  {{ trims_table(trims, stats.max_hp, gens) }}
+{% else %}
+  <p class="empty">No trims match. Add one to fill this list.</p>
+{% endif %}
+{% endblock %}

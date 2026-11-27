@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ t.model_year }} {{ g.code }} {{ t.name }}{% endblock %}
+{% block content %}
+<p class="crumb"><a href="{{ url_for('generation_detail', generation_id=g.id) }}">{{ g.code }} {{ g.nickname }}</a></p>
+<h1>{{ t.model_year }} {{ t.name }}</h1>
+<p class="lede">{{ t.engine }}</p>
+
+<dl class="specs">
+  <div><dt>Horsepower</dt><dd>{{ t.horsepower }}</dd></div>
+  <div><dt>Torque (lb-ft)</dt><dd>{{ t.torque_lb_ft }}</dd></div>
+  <div><dt>0-60 mph</dt><dd>{{ ('%.2f s'|format(t.zero_to_sixty)) if t.zero_to_sixty else 'n/a' }}</dd></div>
+  <div><dt>Model year</dt><dd>{{ t.model_year }}</dd></div>
+</dl>
+
+{% if t.notes %}<p class="notes">{{ t.notes }}</p>{% endif %}
+
+<div class="actions">
+  <a class="btn" href="{{ url_for('trim_edit', trim_id=t.id) }}">Edit trim</a>
+  <form method="post" action="{{ url_for('trim_delete', trim_id=t.id) }}"
+        onsubmit="return confirm('Delete {{ t.name }}?');">
+    <button class="btn danger" type="submit">Delete trim</button>
+  </form>
+</div>
+{% endblock %}
