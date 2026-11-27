@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Corvette Archive: every generation{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Eight generations of America's sports car</h1>
+  <a class="btn primary" href="{{ url_for('generation_new') }}">Add generation</a>
+</div>
+
+{% if not generations %}
+  <p class="empty">No generations yet. Add the first one to get started.</p>
+{% endif %}
+
+<ol class="gen-list">
+  {% for g in generations %}
+  <li>
+    <a class="gen-row" href="{{ url_for('generation_detail', generation_id=g.id) }}">
+      <span class="gen-code">{{ g.code }}</span>
+      <span class="gen-body">
+        <span class="gen-name">{{ g.nickname }}</span>
+        <span class="gen-years">{{ years(g) }}</span>
+        <span class="gen-desc">{{ g.description }}</span>
+      </span>
+    </a>
+  </li>
+  {% endfor %}
+</ol>
+{% endblock %}

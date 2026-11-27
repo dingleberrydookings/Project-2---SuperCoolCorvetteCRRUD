@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if editing else 'Add' }} generation{% endblock %}
+{% block content %}
+<h1>{{ 'Edit ' ~ g.code if editing else 'Add a generation' }}</h1>
+<form class="form" method="post">
+  <label>Code
+    <input name="code" value="{{ g.code or '' }}" required minlength="2" maxlength="4" placeholder="C9">
+  </label>
+  <label>Nickname
+    <input name="nickname" value="{{ g.nickname or '' }}" required maxlength="60" placeholder="Mid-Engine">
+  </label>
+  <div class="two">
+    <label>First model year
+      <input name="year_start" type="number" min="1953" max="2100" value="{{ g.year_start or '' }}" required>
+    </label>
+    <label>Last model year (leave blank if still in production)
+      <input name="year_end" type="number" min="1953" max="2100" value="{{ g.year_end or '' }}">
+    </label>
+  </div>
+  <label>Description
+    <textarea name="description" rows="4" maxlength="1000">{{ g.description or '' }}</textarea>
+  </label>
+  <div class="actions">
+    <button class="btn primary" type="submit">{{ 'Save changes' if editing else 'Add generation' }}</button>
+    <a class="btn" href="{{ url_for('generation_detail', generation_id=g.id) if editing else url_for('index') }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

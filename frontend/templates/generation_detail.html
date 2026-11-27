@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "_macros.html" import trims_table %}
+{% block title %}{{ g.code }} {{ g.nickname }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-code" aria-hidden="true">{{ g.code }}</div>
+  <div>
+    <h1>{{ g.code }} {{ g.nickname }}</h1>
+    <p class="years">{{ years(g) }}</p>
+    <p class="lede">{{ g.description }}</p>
+    <div class="actions">
+      <a class="btn" href="{{ url_for('generation_edit', generation_id=g.id) }}">Edit generation</a>
+      <form method="post" action="{{ url_for('generation_delete', generation_id=g.id) }}"
+            onsubmit="return confirm('Delete {{ g.code }} and all {{ g.trims|length }} of its trims?');">
+        <button class="btn danger" type="submit">Delete generation</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="page-head">
+    <h2>Trims and editions</h2>
+    <a class="btn primary" href="{{ url_for('trim_new', generation_id=g.id) }}">Add trim</a>
+  </div>
+  {% if g.trims %}
+    <p class="summary">
+      {{ stats.count }} trim{{ '' if stats.count == 1 else 's' }}.
+      Peak output {{ stats.max_hp }} hp{% if stats.quickest %}, quickest 0-60 in {{ '%.2f'|format(stats.quickest) }} s{% endif %}.
+    </p>
+    {{ trims_table(g.trims, stats.max_hp) }}
+  {% else %}
+    <p class="empty">No trims recorded for {{ g.code }} yet.</p>
+  {% endif %}
+</section>
+{% endblock %}
